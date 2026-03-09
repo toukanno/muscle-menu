@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>筋トレメニュー管理</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+header{padding:2rem;text-align:center;border-bottom:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,#2d1515,#0f172a)}
+h1{font-size:1.8rem;margin-bottom:.4rem}
+.sub{color:#94a3b8;font-size:.9rem}
+main{max-width:700px;margin:2rem auto;padding:0 1.5rem}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem}
+h2{color:#ef4444;margin-bottom:1rem;font-size:1.05rem}
+.btn{padding:.7rem 1.5rem;background:#ef4444;border:none;border-radius:6px;color:#000;cursor:pointer;font-size:.9rem;font-family:inherit;font-weight:700;margin:.3rem;transition:opacity .2s}
+.btn:hover{opacity:.8}
+input,select,textarea{width:100%;padding:.7rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:6px;color:#e2e8f0;font-family:inherit;font-size:.9rem;margin:.3rem 0}
+input:focus,select:focus{outline:none;border-color:#ef4444}
+.big-num{font-size:2.5rem;font-weight:900;color:#ef4444;text-align:center}
+label{font-size:.85rem;color:#94a3b8}
+</style></head><body>
+<header><h1>💪 筋トレメニュー管理</h1><p class="sub">部位別のおすすめ筋トレメニューを表示</p></header>
+<main><div class="panel">
+<h2>目標部位を選ぶ</h2>
+<div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem">
+  <button class="btn" onclick="show('全身')" style="background:#374151;color:#fff">全身</button>
+  <button class="btn" onclick="show('胸')" style="background:#374151;color:#fff">胸</button>
+  <button class="btn" onclick="show('背中')" style="background:#374151;color:#fff">背中</button>
+  <button class="btn" onclick="show('脚')" style="background:#374151;color:#fff">脚</button>
+  <button class="btn" onclick="show('腹筋')" style="background:#374151;color:#fff">腹筋</button>
+  <button class="btn" onclick="show('腕')" style="background:#374151;color:#fff">腕</button>
+</div>
+<div id="menu-list"></div>
+</div></main>
+<script>
+const menus={
+  全身:[{name:"バーピー",set:"3×10回",desc:"全身の有酸素・筋力を同時に鍛える王道",emoji:"🏃"},
+    {name:"ジャンピングジャック",set:"3×30回",desc:"全身を使ったウォームアップに最適",emoji:"⭐"},
+    {name:"マウンテンクライマー",set:"3×20回",desc:"体幹と心拍数を同時に上げる",emoji:"🏔"}],
+  胸:[{name:"プッシュアップ",set:"3×15回",desc:"大胸筋・三角筋・上腕三頭筋を鍛える基本",emoji:"💪"},
+    {name:"ダイヤモンドプッシュアップ",set:"3×10回",desc:"上腕三頭筋により強く刺激",emoji:"💎"},
+    {name:"インクラインプッシュアップ",set:"3×12回",desc:"下部大胸筋を集中的に鍛える",emoji:"📐"}],
+  背中:[{name:"チンアップ",set:"3×8回",desc:"広背筋を鍛える最強の自重種目",emoji:"🏋"},
+    {name:"スーパーマン",set:"3×15回",desc:"背中の伸筋を鍛える",emoji:"🦸"},
+    {name:"リバースプランク",set:"3×30秒",desc:"体幹後面を強化",emoji:"🌉"}],
+  脚:[{name:"スクワット",set:"3×20回",desc:"大腿四頭筋・ハムストリングスを鍛える",emoji:"🦵"},
+    {name:"ランジ",set:"3×12回(片脚)",desc:"バランス感覚と脚力を同時に鍛える",emoji:"🚶"},
+    {name:"カーフレイズ",set:"3×25回",desc:"ふくらはぎを引き締める",emoji:"🦶"}],
+  腹筋:[{name:"クランチ",set:"3×20回",desc:"上部腹直筋を集中的に鍛える",emoji:"🎯"},
+    {name:"プランク",set:"3×60秒",desc:"体幹全体を鍛えるスタティック種目",emoji:"🏗"},
+    {name:"レッグレイズ",set:"3×15回",desc:"下腹部に効く",emoji:"🦿"}],
+  腕:[{name:"トライセプスディップ",set:"3×12回",desc:"椅子を使った上腕三頭筋トレ",emoji:"🪑"},
+    {name:"バイセプスカール(ペットボトル)",set:"3×15回",desc:"上腕二頭筋を自宅で鍛える",emoji:"🏺"},
+    {name:"ウォールプッシュアップ",set:"3×15回",desc:"壁を使った軽負荷プッシュアップ",emoji:"🧱"}],
+};
+function show(part){
+  const m=menus[part]||[];
+  document.getElementById("menu-list").innerHTML=m.map(ex=>
+    '<div style="display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:rgba(255,255,255,.03);border-radius:8px;margin-bottom:.5rem">'+
+    '<div style="font-size:2rem">'+ex.emoji+'</div>'+
+    '<div><div style="font-weight:700;color:#e2e8f0">'+ex.name+'</div>'+
+    '<div style="color:#ef4444;font-size:.85rem;font-weight:700">'+ex.set+'</div>'+
+    '<div style="color:#94a3b8;font-size:.85rem;margin-top:.2rem">'+ex.desc+'</div></div></div>'
+  ).join("");
+}
+show('全身');</script>
+</body></html>
