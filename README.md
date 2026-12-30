@@ -19,3 +19,11 @@ open index.html
 
 - ブラウザだけで完結する筋トレメニュー管理アプリ
 - データはlocalStorageに保存（該当する場合）
+
+## デモ
+
+https://toukanno.github.io/muscle-menu/
+
+## ライセンス
+
+[MIT License](LICENSE)
